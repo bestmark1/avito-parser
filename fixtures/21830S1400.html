@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Тестовая страница выдачи Avito (страница 1) для артикула 21830S1400.
+  Воспроизводит разметку по data-marker и содержит граничные случаи:
+  объявление без цены, б/у, дубль и блок «Другие регионы».
+-->
+<html lang="ru">
+<head><meta charset="utf-8"><title>21830S1400 — Москва и МО</title></head>
+<body>
+<div data-marker="catalog-serp">
+
+  <div data-marker="item" data-item-id="3211001">
+    <a data-marker="item-title" href="/moskva/zapchasti_i_aksessuary/kronshteyn_kpp_v_sbore_21830s1400_3211001?utm_source=serp">Кронштейн КПП в сборе 21830S1400 Hyundai/Kia</a>
+    <meta itemprop="price" content="3200">
+    <p data-marker="item-price">3 200 ₽</p>
+    <div data-marker="item-specific-params">Состояние: Новое</div>
+    <div data-marker="item-address">Москва, м. Автозаводская</div>
+  </div>
+
+  <div data-marker="item" data-item-id="3211002">
+    <a data-marker="item-title" href="/himki/zapchasti_i_aksessuary/kronshteyn_korobki_peredach_21830s1400_3211002">Кронштейн коробки передач 21830S1400</a>
+    <meta itemprop="price" content="2850">
+    <p data-marker="item-price">2 850 ₽</p>
+    <div data-marker="item-specific-params">Состояние: Новое</div>
+    <div data-marker="item-address">Химки</div>
+  </div>
+
+  <div data-marker="item" data-item-id="3211003">
+    <a data-marker="item-title" href="/mytischi/zapchasti_i_aksessuary/opora_kpp_21830s1400_original_3211003">Опора КПП 21830S1400 оригинал</a>
+    <meta itemprop="price" content="4500">
+    <p data-marker="item-price">4 500 ₽</p>
+    <div data-marker="item-specific-params">Состояние: Новое</div>
+    <div data-marker="item-address">Московская область, Мытищи</div>
+  </div>
+
+  <!-- Без числовой цены: не участвует в отборе пяти дешёвых. -->
+  <div data-marker="item" data-item-id="3211004">
+    <a data-marker="item-title" href="/moskva/zapchasti_i_aksessuary/kronshteyn_kpp_21830s1400_3211004">Кронштейн КПП 21830S1400 в наличии</a>
+    <p data-marker="item-price">Цена не указана</p>
+    <div data-marker="item-specific-params">Состояние: Новое</div>
+    <div data-marker="item-address">Москва</div>
+  </div>
+
+  <!-- Не новое: должно быть отсечено. -->
+  <div data-marker="item" data-item-id="3211005">
+    <a data-marker="item-title" href="/moskva/zapchasti_i_aksessuary/kronshteyn_kpp_21830s1400_bu_3211005">Кронштейн КПП 21830S1400 б/у, с разбора</a>
+    <meta itemprop="price" content="1900">
+    <p data-marker="item-price">1 900 ₽</p>
+    <div data-marker="item-specific-params">Состояние: Б/у</div>
+    <div data-marker="item-address">Москва, м. Текстильщики</div>
+  </div>
+
+  <!-- Дубль объявления 3211002: тот же ID, другой UTM-хвост. -->
+  <div data-marker="item" data-item-id="3211002">
+    <a data-marker="item-title" href="/himki/zapchasti_i_aksessuary/kronshteyn_korobki_peredach_21830s1400_3211002?utm_campaign=promo">Кронштейн коробки передач 21830S1400</a>
+    <meta itemprop="price" content="2850">
+    <p data-marker="item-price">2 850 ₽</p>
+    <div data-marker="item-specific-params">Состояние: Новое</div>
+    <div data-marker="item-address">Химки</div>
+  </div>
+
+  <h2 data-marker="other-regions-title">Объявления из других регионов</h2>
+
+  <div data-marker="item" data-item-id="3211006">
+    <a data-marker="item-title" href="/sankt-peterburg/zapchasti_i_aksessuary/kronshteyn_kpp_21830s1400_3211006">Кронштейн КПП 21830S1400</a>
+    <meta itemprop="price" content="1200">
+    <p data-marker="item-price">1 200 ₽</p>
+    <div data-marker="item-specific-params">Состояние: Новое</div>
+    <div data-marker="item-address">Санкт-Петербург</div>
+  </div>
+
+</div>
+</body>
+</html>
