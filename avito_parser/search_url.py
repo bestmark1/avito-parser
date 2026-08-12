@@ -27,7 +27,7 @@ SORT_PRICE_ASC = "1"
 # Пустая строка означает «фильтр не применён». В этом случае состояние
 # проверяется только по карточке объявления, а объявления без явной метки
 # состояния в результат не попадают (см. filters.is_new_condition).
-CONDITION_NEW_FILTER = ""
+CONDITION_NEW_FILTER = "ASgBAgICAkTQtw3ShTOwsxT~oY8D"
 
 
 def build_search_url(article: str, page: int = 1) -> tuple[str, str]:
