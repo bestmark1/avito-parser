@@ -69,3 +69,32 @@ def test_missing_fixture_returns_error():
 
     assert result.ok is False
     assert result.error
+
+
+def test_saved_page_found_by_article_in_arbitrary_filename(tmp_path):
+    """Страницы, сохранённые кем-то другим, читаются без переименования."""
+    source = fetchers.FIXTURES_DIR / "21830S1400.html"
+    (tmp_path / "Кронштейн КПП 21830S1400 — Авито.html").write_text(
+        source.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+
+    result = fetchers.fetch_fixture("21830S1400", fixtures_dir=tmp_path)
+
+    assert result.ok is True
+    assert 'data-marker="item"' in result.html
+
+
+def test_expected_filename_wins_over_loose_match(tmp_path):
+    (tmp_path / "21830S1400.html").write_text("<b>точное имя</b>", encoding="utf-8")
+    (tmp_path / "копия 21830S1400.html").write_text("<b>копия</b>", encoding="utf-8")
+
+    result = fetchers.fetch_fixture("21830S1400", fixtures_dir=tmp_path)
+
+    assert "точное имя" in result.html
+
+
+def test_missing_directory_reported_without_raising(tmp_path):
+    result = fetchers.fetch_fixture("21830S1400", fixtures_dir=tmp_path / "нет_такого")
+
+    assert result.ok is False
+    assert "не найден" in result.error

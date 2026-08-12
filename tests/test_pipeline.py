@@ -19,7 +19,7 @@ def stub_fetch(monkeypatch, pages: dict[int, FetchResult]):
     """Подменить получение страницы; вернуть счётчик вызовов."""
     calls = []
 
-    def fake_fetch(source, article, page, url):
+    def fake_fetch(source, article, page, url, fixtures_dir=None):
         calls.append(page)
         return pages.get(page, FetchResult(None, False, "страницы нет"))
 

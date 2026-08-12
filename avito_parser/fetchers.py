@@ -76,18 +76,48 @@ def fetch_live(url: str, timeout: int = REQUEST_TIMEOUT) -> FetchResult:
     return FetchResult(None, False, last_error)
 
 
-def fetch_fixture(article: str, page: int = 1) -> FetchResult:
-    """Прочитать сохранённую страницу выдачи из каталога fixtures/."""
-    name = f"{article}.html" if page == 1 else f"{article}_p{page}.html"
-    path = FIXTURES_DIR / name
+def fetch_fixture(article: str, page: int = 1, fixtures_dir=None) -> FetchResult:
+    """Прочитать сохранённую страницу выдачи из каталога с HTML.
 
-    if not path.exists():
+    Имена файлов не навязываются: сначала проверяются ожидаемые имена
+    (``21830S1400.html``, ``21830S1400_p2.html``), а если их нет — берутся
+    любые файлы каталога, в имени которых встречается артикул. Это позволяет
+    без переименования читать страницы, сохранённые кем-то другим, например
+    ``Кронштейн КПП 21830S1400 — Авито.html``.
+    """
+    directory = Path(fixtures_dir) if fixtures_dir else FIXTURES_DIR
+
+    if not directory.exists():
+        return FetchResult(None, False, f"каталог {directory} не найден")
+
+    path = _find_saved_page(directory, article, page)
+
+    if path is None:
         if page > 1:
             # Второй страницы может просто не быть — это не ошибка.
             return FetchResult(None, False, "сохранённой второй страницы нет")
         return FetchResult(None, False, "нет сохранённой страницы для артикула")
 
-    return FetchResult(path.read_text(encoding="utf-8"), True)
+    return FetchResult(path.read_text(encoding="utf-8", errors="replace"), True)
+
+
+def _find_saved_page(directory: Path, article: str, page: int) -> Path | None:
+    """Найти файл страницы: сначала по ожидаемому имени, затем по вхождению артикула."""
+    expected = f"{article}.html" if page == 1 else f"{article}_p{page}.html"
+    if (directory / expected).exists():
+        return directory / expected
+
+    needle = article.lower()
+    matches = sorted(
+        path
+        for path in directory.iterdir()
+        if path.is_file()
+        and path.suffix.lower() in (".html", ".htm")
+        and needle in path.name.lower()
+    )
+
+    # Файлы одного артикула читаются по порядку имён: первый — страница 1.
+    return matches[page - 1] if len(matches) >= page else None
 
 
 def _looks_blocked(html: str) -> bool:

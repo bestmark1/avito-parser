@@ -16,7 +16,9 @@ STATUS_ERROR = "ошибка"
 MAX_PAGES = 2
 
 
-def process_article(article: str, source: str, delay: float = 0.0) -> list[dict]:
+def process_article(
+    article: str, source: str, delay: float = 0.0, fixtures_dir=None
+) -> list[dict]:
     """Вернуть строки отчёта по одному артикулу.
 
     Всегда возвращает хотя бы одну строку: найденные объявления либо
@@ -34,7 +36,7 @@ def process_article(article: str, source: str, delay: float = 0.0) -> list[dict]
             break
 
         query, page_url = search_url.build_search_url(article, page)
-        result = _fetch(source, article, page, page_url)
+        result = _fetch(source, article, page, page_url, fixtures_dir)
 
         if not result.ok:
             if page == 1:
@@ -64,9 +66,9 @@ def process_article(article: str, source: str, delay: float = 0.0) -> list[dict]
     ]
 
 
-def _fetch(source: str, article: str, page: int, url: str):
+def _fetch(source: str, article: str, page: int, url: str, fixtures_dir=None):
     if source == SOURCE_FIXTURES:
-        return fetch_fixture(article, page)
+        return fetch_fixture(article, page, fixtures_dir)
     return fetch_live(url)
 
 

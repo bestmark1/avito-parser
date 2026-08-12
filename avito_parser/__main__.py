@@ -30,6 +30,26 @@ def read_articles(path: str) -> list[str]:
     return articles or list(DEFAULT_ARTICLES)
 
 
+def show_urls(articles: list[str]) -> None:
+    """Показать, как из артикулов формируются поисковые запросы и URL выдачи."""
+    print("Условия поиска, заданные в avito_parser/search_url.py:")
+    print(f"  регион            {search_url.REGION_SLUG} (сегмент пути URL)")
+    print(f"  категория         {search_url.CATEGORY_SLUG}")
+    print(f"  сортировка        s={search_url.SORT_PRICE_ASC} — по возрастанию цены")
+    condition = search_url.CONDITION_NEW_FILTER or "не задан, состояние проверяется по карточке"
+    print(f"  состояние         f={condition}")
+    print()
+
+    for article in articles:
+        query, url = search_url.build_search_url(article)
+        _, url_page2 = search_url.build_search_url(article, page=2)
+        print(f"Артикул:          {article}")
+        print(f"  поисковый запрос: {query}")
+        print(f"  страница 1:       {url}")
+        print(f"  страница 2:       {url_page2}")
+        print()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="avito_parser",
@@ -47,7 +67,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--delay", type=float, default=2.0, help="пауза между запросами, секунд"
     )
+    parser.add_argument(
+        "--fixtures-dir",
+        default=None,
+        help="каталог с сохранёнными HTML-страницами (по умолчанию fixtures/)",
+    )
+    parser.add_argument(
+        "--show-urls",
+        action="store_true",
+        help="показать формируемые поисковые запросы и URL, ничего не запрашивая",
+    )
     args = parser.parse_args(argv)
+
+    if args.show_urls:
+        show_urls(read_articles(args.articles))
+        return 0
 
     if not search_url.condition_filter_applied():
         print(
@@ -62,7 +96,9 @@ def main(argv: list[str] | None = None) -> int:
 
     for index, article in enumerate(articles):
         print(f"[{index + 1}/{len(articles)}] {article}", file=sys.stderr)
-        article_rows = process_article(article, args.source, args.delay)
+        article_rows = process_article(
+            article, args.source, args.delay, args.fixtures_dir
+        )
         rows.extend(article_rows)
 
         for row in article_rows:
